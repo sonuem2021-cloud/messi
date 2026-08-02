@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argentina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --celeste: #6CACE4;
+    --celeste-deep: #4A8FCB;
+    --white: #FFFFFF;
+    --sun: #F6B40E;
+    --navy: #0B1D3A;
+    --navy-soft: #14294D;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Archivo', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Flag stripe backdrop */
+  .stripes{
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      linear-gradient(180deg,
+        var(--celeste) 0%, var(--celeste) 22%,
+        var(--white) 22%, var(--white) 40%,
+        var(--navy) 40%, var(--navy) 60%,
+        var(--white) 60%, var(--white) 78%,
+        var(--celeste) 78%, var(--celeste) 100%);
+    opacity: 0.12;
+  }
+
+  header{
+    padding: 6vh 6vw 2vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .eyebrow{
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--celeste);
+    font-weight: 600;
+  }
+
+  main{
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4vh 6vw 8vh;
+    position: relative;
+  }
+
+  /* Sol de Mayo - signature element */
+  .sun-wrap{
+    width: clamp(140px, 20vw, 220px);
+    height: clamp(140px, 20vw, 220px);
+    margin-bottom: 3vh;
+    position: relative;
+  }
+
+  .sun-wrap svg{
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 30px rgba(246,180,14,0.35));
+    animation: pulse 4.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(246,180,14,0.25)); }
+    50% { filter: drop-shadow(0 0 42px rgba(246,180,14,0.55)); }
+  }
+
+  h1{
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 13vw, 9rem);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    background: linear-gradient(180deg, var(--white) 0%, var(--celeste) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tagline{
+    max-width: 40ch;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: rgba(255,255,255,0.72);
+    margin-top: 1.2rem;
+    line-height: 1.6;
+  }
+
+  .cta{
+    margin-top: 5vh;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 2.2rem;
+    background: var(--sun);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-radius: 999px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 8px 30px rgba(246,180,14,0.25);
+  }
+
+  .cta:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(246,180,14,0.4);
+  }
+
+  .cta .num{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--sun);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+  }
+
+  footer{
+    text-align: center;
+    padding: 3vh 0 4vh;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .sun-wrap svg{ animation: none; }
+    .cta{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stripes"></div>
+
+<header>
+  <div class="eyebrow">República Argentina</div>
+  <div class="eyebrow">Est. 1816</div>
+</header>
+
+<main>
+  <div class="sun-wrap">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#F6B40E">
+        <!-- 32 rays alternating straight and wavy, simplified as 16 straight for clarity -->
+        <g id="rays"></g>
+        <circle cx="100" cy="100" r="46" fill="#F6B40E" stroke="#0B1D3A" stroke-width="2"/>
+        <circle cx="100" cy="100" r="46" fill="none" stroke="#0B1D3A" stroke-width="1.5" opacity="0.4"/>
+      </g>
+      <script>
+        // rays generated inline via DOM below since SVG script tags are inconsistent across renderers
+      </script>
+    </svg>
+  </div>
+
+  <h1>ARGENTINA</h1>
+  <p class="tagline">
+    From the glaciers of Patagonia to the streets of Buenos Aires — a nation stitched
+    together by tango, asado, football, and an unshakeable belief that anything
+    is possible with a ball at your feet.
+  </p>
+
+  <a class="cta" href="messi.html">
+    <span class="num">10</span>
+    Meet the greatest of all time
+  </a>
+</main>
+
+<footer>Sol de Mayo · Celeste y Blanco</footer>
+
+<script>
+  // Build the 32-ray Sol de Mayo procedurally for crisp, even spacing
+  const svgNS = "http://www.w3.org/2000/svg";
+  const raysGroup = document.getElementById("rays");
+  const cx = 100, cy = 100;
+  const rayCount = 32;
+
+  for (let i = 0; i < rayCount; i++){
+    const angle = (i / rayCount) * 2 * Math.PI;
+    const isWavy = i % 2 === 0;
+    const innerR = 50;
+    const outerR = isWavy ? 82 : 92;
+
+    const x1 = cx + innerR * Math.cos(angle);
+    const y1 = cy + innerR * Math.sin(angle);
+    const x2 = cx + outerR * Math.cos(angle);
+    const y2 = cy + outerR * Math.sin(angle);
+
+    const line = document.createElementNS(svgNS, "line");
+    line.setAttribute("x1", x1.toFixed(2));
+    line.setAttribute("y1", y1.toFixed(2));
+    line.setAttribute("x2", x2.toFixed(2));
+    line.setAttribute("y2", y2.toFixed(2));
+    line.setAttribute("stroke", "#F6B40E");
+    line.setAttribute("stroke-width", isWavy ? "6" : "9");
+    line.setAttribute("stroke-linecap", "round");
+    raysGroup.appendChild(line);
+  }
+</script>
+
+</body>
+</html>

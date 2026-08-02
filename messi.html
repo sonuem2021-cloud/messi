@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No. 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --celeste: #6CACE4;
+    --sun: #F6B40E;
+    --navy: #060B16;
+    --navy-soft: #101B30;
+    --white: #FFFFFF;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  body{
+    background: radial-gradient(ellipse at top, #0E1B33 0%, var(--navy) 65%);
+    color: var(--white);
+    font-family: 'Archivo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stadium light beams */
+  .beams{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      conic-gradient(from 200deg at 15% -10%, rgba(108,172,228,0.18), transparent 35%),
+      conic-gradient(from 340deg at 85% -10%, rgba(246,180,14,0.14), transparent 35%);
+    pointer-events: none;
+  }
+
+  header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4vh 6vw 0;
+  }
+
+  .back{
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .back:hover{ color: var(--celeste); }
+
+  .eyebrow{
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sun);
+    font-weight: 600;
+  }
+
+  main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 6vh 6vw 4vh;
+  }
+
+  .number{
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(9rem, 28vw, 20rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 3px var(--celeste);
+    opacity: 0.9;
+    position: relative;
+  }
+
+  h1{
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    letter-spacing: 0.03em;
+    margin-top: -2vh;
+  }
+
+  .role{
+    color: var(--celeste);
+    font-size: 1.05rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  .stats{
+    display: flex;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    margin-top: 5vh;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat{ text-align: center; }
+  .stat .val{
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--sun);
+  }
+  .stat .label{
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .bio{
+    max-width: 56ch;
+    margin: 6vh auto 0;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem;
+  }
+
+  /* Terminal / challenge panel */
+  .panel{
+    margin: 8vh auto 0;
+    max-width: 560px;
+    width: 100%;
+    background: var(--navy-soft);
+    border: 1px solid rgba(108,172,228,0.25);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--celeste), var(--sun));
+  }
+
+  .panel-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--celeste);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .panel p{
+    font-size: 1.05rem;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  .hint-btn{
+    margin-top: 1.8rem;
+    background: transparent;
+    border: 1px solid var(--sun);
+    color: var(--sun);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .hint-btn:hover{
+    background: var(--sun);
+    color: var(--navy);
+  }
+
+  .hint-text{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--celeste);
+    margin-top: 1.2rem;
+    line-height: 1.7;
+    text-align: left;
+    background: rgba(108,172,228,0.08);
+    border-left: 2px solid var(--celeste);
+    padding: 0.9rem 1.1rem;
+    border-radius: 4px;
+    display: none;
+  }
+
+  .hint-text.show{ display: block; }
+
+  .submit-row{
+    margin-top: 2rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .flag-input{
+    flex: 1;
+    min-width: 180px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(108,172,228,0.35);
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .flag-input:focus{
+    border-color: var(--celeste);
+  }
+
+  .flag-input::placeholder{
+    color: rgba(255,255,255,0.3);
+  }
+
+  .submit-btn{
+    background: var(--celeste);
+    border: none;
+    color: var(--navy);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .submit-btn:hover{
+    background: var(--white);
+    transform: translateY(-2px);
+  }
+
+  .result{
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 1.4rem;
+    text-align: left;
+  }
+
+  .result.correct{ color: #4ADE80; }
+  .result.incorrect{ color: #F87171; }
+
+  footer{
+    text-align: center;
+    padding: 5vh 0 4vh;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  @media (max-width: 500px){
+    .stats{ gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- You found the source. Good instinct — that's step one of most CTFs.
+     The flag below isn't in plain text on purpose. Decode it.
+     ctf{bWVzc2k=} -->
+
+<div class="beams"></div>
+
+<header>
+  <a class="back" href="index.html">&larr; Back to Argentina</a>
+  <div class="eyebrow">Player Profile</div>
+</header>
+
+<main>
+  <div class="number">10</div>
+  <h1>Lionel Messi</h1>
+  <div class="role">Forward · Rosario, Santa Fe</div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="val">8</div>
+      <div class="label">Ballon d'Or</div>
+    </div>
+    <div class="stat">
+      <div class="val">2022</div>
+      <div class="label">World Cup</div>
+    </div>
+    <div class="stat">
+      <div class="val">#10</div>
+      <div class="label">Squad Number</div>
+    </div>
+  </div>
+
+  <p class="bio">
+    A left-footed magician who spent two decades rewriting what was thought
+    possible with a football. From La Masia's youth pitches to lifting the
+    World Cup in Qatar, his career closed the one chapter Argentina had been
+    waiting for since 1986.
+  </p>
+
+  <div class="panel">
+    <span class="panel-tag">// challenge.txt</span>
+    <p>A secret is hidden somewhere in this webpage. Can you find it?</p>
+
+    <button class="hint-btn" id="hintBtn">Show hint</button>
+    <div class="hint-text" id="hintText">
+      A secret is hidden somewhere in this webpage.
+    </div>
+
+    <div class="submit-row">
+      <input type="text" id="flagInput" class="flag-input" placeholder="ctf{...}" autocomplete="off" spellcheck="false">
+      <button class="submit-btn" id="submitBtn">Submit</button>
+    </div>
+    <div class="result" id="result"></div>
+  </div>
+</main>
+
+<footer>La Pulga · Ocho Veces Balón de Oro</footer>
+
+<script>
+  const btn = document.getElementById('hintBtn');
+  const hint = document.getElementById('hintText');
+  btn.addEventListener('click', () => {
+    hint.classList.toggle('show');
+    btn.textContent = hint.classList.contains('show') ? 'Hide hint' : 'Show hint';
+  });
+
+  const CORRECT_FLAG = 'ctf{messi}';
+  const input = document.getElementById('flagInput');
+  const submitBtn = document.getElementById('submitBtn');
+  const result = document.getElementById('result');
+
+  function checkFlag(){
+    const attempt = input.value.trim().toLowerCase();
+    result.classList.remove('correct', 'incorrect');
+    if (attempt === '') return;
+
+    if (attempt === CORRECT_FLAG){
+      result.textContent = '✓ Correct! Flag captured.';
+      result.classList.add('correct');
+    } else {
+      result.textContent = '✗ Incorrect, try again.';
+      result.classList.add('incorrect');
+    }
+  }
+
+  submitBtn.addEventListener('click', checkFlag);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') checkFlag();
+  });
+</script>
+
+</body>
+</html>
